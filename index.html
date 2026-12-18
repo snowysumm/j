@@ -29941,6 +29941,7 @@ let skits = []
 let currentEditingMessageId = null;
 
 let pinyin; // <--- 像这样添加在这里
+let friends = []; // 好友列表：先宣告，避免載入時還沒讀到資料就被用到而報錯
 
 let currentAddToCartItem = null;
 
@@ -54032,7 +54033,7 @@ doujinRenderRankingList();
     // --- 【【【修复代码结束】】】 ---
 }
 
-doujinInitializeApp(); // [MODIFIED] Call the renamed init function
+// doujinInitializeApp() 由 window.onload 呼叫；這裡不再重複呼叫，避免在好友資料載入前執行而報錯
 
 // [RENAMED]
 
